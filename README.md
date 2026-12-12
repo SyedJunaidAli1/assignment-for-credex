@@ -24,6 +24,16 @@ Scripts: `npm run dev`, `npm run build`, `npm run start`, `npm run lint`, `npm r
 
 See `.env.example`. Phase 1 requires none. Later phases add `DATABASE_URL` (Neon), `GROQ_API_KEY` / `GROQ_MODEL`, and Resend keys — all server-side only.
 
+## Deployment (Vercel)
+
+1. Import the repository in Vercel (framework preset: Next.js; build `npm run build`, output default).
+2. Set environment variables: `DATABASE_URL` (Neon), `GROQ_API_KEY`, `GROQ_MODEL` (e.g. `openai/gpt-oss-20b`), and `NEXT_PUBLIC_SITE_URL` (your production URL — used for absolute OG/email URLs; Vercel's `VERCEL_URL` is the fallback).
+3. Deploy. No database migration step is needed at deploy time — migrations already applied (`npm run db:migrate` against Neon when the schema changes).
+
+Decisions: GitHub Actions CI and Resend email delivery are **dropped from scope** — tests run locally via `npm test`, and lead capture saves to Neon with a copy-link recovery path (the Resend code path remains dormant and inert without `RESEND_API_KEY`).
+
+Rate limiting stays: the public AI endpoint spends real Groq tokens, so per-IP + daily caps protect the budget and other users. The limiter is in-memory per server instance — on Vercel that means approximate (per warm instance) rather than global limits, which is proportionate at this scale; a shared store (e.g. Upstash) is the documented upgrade path if abuse appears.
+
 ## Engineering trade-offs (initial)
 
 1. **Next.js 16 defaults kept, PPR off** — Cache Components/PPR were disabled because report/analysis routes will be dynamic (DB + Groq) and static landing pages don't benefit enough to justify the prerender constraints.
