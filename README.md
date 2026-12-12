@@ -4,6 +4,17 @@ TokenWise helps engineering teams understand and reduce spending on LLM APIs: de
 
 > Status: Phases 1–5 are implemented: landing page, Neon+Drizzle database, multi-workload analyzer with localStorage persistence, Groq structured extraction, a verified-pricing model catalog (19 models, official sources in `PRICING_SOURCES.md`), a deterministic cost engine with tests, and the full results flow — persisted shareable report pages with dynamic OG previews and Resend lead capture. Remaining: CI, final documentation deliverables, and deployment (Phase 6). See `BUILD_LOG.md`.
 
+## Screenshots
+
+| Landing page | Workload analyzer (AI + manual intake) | Shareable savings report |
+| --- | --- | --- |
+| ![Landing page](docs/screenshots/landing.jpg) | ![Workload analyzer](docs/screenshots/analyze.jpg) | ![Savings report](docs/screenshots/report.jpg) |
+
+Report figures in screenshots are from a generated test report (deleted from the database after capture). Landing-page preview figures are the labeled illustrative example.
+
+- **Demo video:** _TODO — record a 2-minute walkthrough (landing → AI intake → review → report) and link it here._
+- **Deployed URL:** _TODO — add after Vercel deployment (see Deployment below)._
+
 ## Stack
 
 - Next.js 16 (App Router) + React 19 + TypeScript (strict)
