@@ -10,11 +10,15 @@ import {
   Pencil,
   Plus,
   RotateCcw,
+  TriangleAlert,
+  X,
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { AiIntake } from "@/components/analyzer/ai-intake";
 import { WorkloadLineForm } from "@/components/analyzer/workload-line-form";
+import type { MappedExtraction } from "@/lib/ai/map-extraction";
 import { getModelById, getProviderById } from "@/data/models";
 import {
   DRAFT_STORAGE_KEY,
@@ -82,6 +86,7 @@ export function WorkloadAnalyzer() {
     Record<string, LineFieldErrors>
   >({});
   const [formError, setFormError] = useState<string | null>(null);
+  const [extractionIssues, setExtractionIssues] = useState<string[]>([]);
   const [parsedLines, setParsedLines] = useState<WorkloadLineInput[]>([]);
 
   // Persist user edits so a reload doesn't lose work. Stored drafts are
@@ -114,6 +119,19 @@ export function WorkloadAnalyzer() {
     });
   };
 
+  const handleExtracted = (result: MappedExtraction) => {
+    // Replace a single untouched blank line; otherwise append so manual
+    // entries are never overwritten by an extraction.
+    const onlyUntouchedLine =
+      lines.length === 1 &&
+      lines[0]?.monthlyRequests === "" &&
+      lines[0]?.inputTokens === "" &&
+      lines[0]?.outputTokens === "";
+    setEditedLines(onlyUntouchedLine ? result.lines : [...lines, ...result.lines]);
+    setExtractionIssues(result.issues);
+    setFormError(null);
+  };
+
   const addLine = () => {
     setEditedLines([...lines, createEmptyWorkloadLine()]);
     setFormError(null);
@@ -132,6 +150,7 @@ export function WorkloadAnalyzer() {
     setEditedLines([createEmptyWorkloadLine()]);
     setErrorsByLineId({});
     setFormError(null);
+    setExtractionIssues([]);
     setStep("edit");
     try {
       window.localStorage.removeItem(DRAFT_STORAGE_KEY);
@@ -257,6 +276,37 @@ export function WorkloadAnalyzer() {
 
   return (
     <div className="space-y-6">
+      <AiIntake onExtracted={handleExtracted} />
+
+      {extractionIssues.length > 0 ? (
+        <div
+          className="rounded-md border border-amber-300 bg-amber-50 px-4 py-3 text-amber-900"
+          role="status"
+        >
+          <div className="flex items-start justify-between gap-3">
+            <p className="flex items-center gap-2 text-sm font-medium">
+              <TriangleAlert className="h-4 w-4 shrink-0" aria-hidden />
+              Please review the AI extraction
+            </p>
+            <Button
+              type="button"
+              variant="ghost"
+              size="sm"
+              className="h-7 px-2 text-amber-900 hover:bg-amber-100 hover:text-amber-900"
+              onClick={() => setExtractionIssues([])}
+              aria-label="Dismiss extraction notes"
+            >
+              <X aria-hidden />
+            </Button>
+          </div>
+          <ul className="mt-2 list-disc space-y-1 pl-9 text-sm">
+            {extractionIssues.map((issue) => (
+              <li key={issue}>{issue}</li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
+
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="flex items-center gap-1.5 text-sm text-muted-foreground">
           <HardDrive className="h-4 w-4" aria-hidden />
