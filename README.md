@@ -2,7 +2,7 @@
 
 TokenWise helps engineering teams understand and reduce spending on LLM APIs: describe your workloads, see your current monthly cost, and get defensible cheaper-model and optimization recommendations with monthly and annual savings.
 
-> Status: Phase 1 (foundation, design system, landing page) is implemented. The workload analyzer, Groq intake, cost engine, database, and reports are planned for subsequent phases — see `BUILD_LOG.md` as it is updated.
+> Status: Phase 1 (foundation, design system, landing page) and Phase 2 (Neon + Drizzle schema applied; multi-workload analyzer with Zod validation, localStorage persistence, and review step) are implemented. Groq intake, the cost engine, and shareable reports come in subsequent phases — model pricing remains intentionally unset (`pending_verification`) until Phase 4 verifies it against official provider pages. See `BUILD_LOG.md`.
 
 ## Stack
 

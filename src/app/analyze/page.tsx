@@ -1,45 +1,31 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowLeft, Construction } from "lucide-react";
 
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
+import { WorkloadAnalyzer } from "@/components/analyzer/workload-analyzer";
 
 export const metadata: Metadata = {
   title: "Analyze my AI costs",
   description:
-    "Describe your LLM workloads and get a savings report from TokenWise.",
+    "Describe your LLM workloads line by line and review them before TokenWise calculates your potential savings.",
 };
 
-/**
- * Phase 1 placeholder so the landing-page CTAs resolve to a real route.
- * The workload analyzer (manual form + AI-assisted intake) is Phase 2/3.
- */
 export default function AnalyzePage() {
   return (
-    <section className="mx-auto max-w-3xl px-4 py-20 sm:px-6">
-      <Card>
-        <CardContent className="space-y-4 pt-6 text-center">
-          <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10 text-primary">
-            <Construction className="h-6 w-6" aria-hidden />
-          </span>
-          <h1 className="text-2xl font-semibold tracking-tight">
-            The workload analyzer is under construction
-          </h1>
-          <p className="mx-auto max-w-md text-muted-foreground">
-            This page will let you add workload lines manually or describe
-            them in plain English, review the inferred values, and generate
-            a shareable savings report. That work is in progress — the
-            landing page and design system shipped first.
-          </p>
-          <Button asChild variant="outline">
-            <Link href="/">
-              <ArrowLeft aria-hidden />
-              Back to home
-            </Link>
-          </Button>
-        </CardContent>
-      </Card>
+    <section className="mx-auto max-w-4xl px-4 py-12 sm:px-6 sm:py-16">
+      <div className="max-w-2xl">
+        <h1 className="text-3xl font-semibold tracking-tight">
+          Analyze your AI costs
+        </h1>
+        <p className="mt-3 text-muted-foreground">
+          Add one line per workload — a chatbot, a nightly job, a feature —
+          with the provider and model you use today, your monthly volume,
+          and typical token counts. Every field is editable, your draft
+          saves in this browser, and you review everything before any
+          calculation runs.
+        </p>
+      </div>
+      <div className="mt-10">
+        <WorkloadAnalyzer />
+      </div>
     </section>
   );
 }
