@@ -69,3 +69,38 @@ export function checkAiRateLimit(
   dailyCounter.count += 1;
   return { allowed: true };
 }
+
+/* ------------------------------------------------------------------ */
+/* Generic fixed-window limiter for non-AI endpoints (reports/leads). */
+/* Same in-process limitation as above: swap for a shared store       */
+/* (Upstash Redis) before production traffic.                          */
+/* ------------------------------------------------------------------ */
+
+const genericWindows = new Map<string, { windowStart: number; count: number }>();
+
+export function checkFixedWindowRateLimit(
+  bucket: string,
+  key: string,
+  maxRequests: number,
+  windowMs: number,
+  now: Date = new Date(),
+): { allowed: true } | { allowed: false; retryAfterSeconds: number } {
+  const windowStart = Math.floor(now.getTime() / windowMs) * windowMs;
+  const mapKey = `${bucket}:${key}`;
+  const entry = genericWindows.get(mapKey);
+  if (entry && entry.windowStart === windowStart) {
+    if (entry.count >= maxRequests) {
+      return {
+        allowed: false,
+        retryAfterSeconds: Math.max(
+          1,
+          Math.ceil((windowStart + windowMs - now.getTime()) / 1000),
+        ),
+      };
+    }
+    entry.count += 1;
+  } else {
+    genericWindows.set(mapKey, { windowStart, count: 1 });
+  }
+  return { allowed: true };
+}
