@@ -18,5 +18,7 @@ One entry per working day, updated honestly as work happens.
 **Stuck on:**
 - Nothing blocking. One 404 on a wrong npm package name, resolved by checking current Drizzle/Neon docs.
 
+- Phase 4 (same accelerated day): official pricing research for 19 models across 7 providers (OpenAI/GPT-6, Anthropic Claude 5.5, Gemini 4, Mistral, DeepSeek peak list, Groq GPT-OSS, Together) documented in `PRICING_SOURCES.md` + `MODEL_TIERS.md`; deterministic cost engine in `src/lib/cost-engine/` with the six-stage no-double-counting sequence and 20 engine/schema tests (22 total, all passing).
+
 **Tomorrow:**
-- Phase 4: research official provider pricing for the model catalog, document sources/quality tiers, then build the deterministic cost engine (downgrade, caching, batch, routing, committed capacity — sequenced, never double-counted) with core tests.
+- Phase 5: results page with Recharts breakdown, `/api/calculate` + report persistence with public shareable URLs and OG images, Resend lead capture. Phase 6: CI, remaining docs, deployment.
