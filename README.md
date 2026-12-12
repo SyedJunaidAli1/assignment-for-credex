@@ -2,7 +2,7 @@
 
 TokenWise helps engineering teams understand and reduce spending on LLM APIs: describe your workloads, see your current monthly cost, and get defensible cheaper-model and optimization recommendations with monthly and annual savings.
 
-> Status: Phases 1–4 are implemented: landing page, Neon+Drizzle database, multi-workload analyzer with localStorage persistence, Groq structured extraction, a verified-pricing model catalog (19 models, official sources in `PRICING_SOURCES.md`), and a deterministic cost engine with tests. Remaining: results page, shareable reports, lead capture (Phase 5), and CI/deployment/docs completion (Phase 6). See `BUILD_LOG.md`.
+> Status: Phases 1–5 are implemented: landing page, Neon+Drizzle database, multi-workload analyzer with localStorage persistence, Groq structured extraction, a verified-pricing model catalog (19 models, official sources in `PRICING_SOURCES.md`), a deterministic cost engine with tests, and the full results flow — persisted shareable report pages with dynamic OG previews and Resend lead capture. Remaining: CI, final documentation deliverables, and deployment (Phase 6). See `BUILD_LOG.md`.
 
 ## Stack
 

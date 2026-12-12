@@ -20,5 +20,7 @@ One entry per working day, updated honestly as work happens.
 
 - Phase 4 (same accelerated day): official pricing research for 19 models across 7 providers (OpenAI/GPT-6, Anthropic Claude 5.5, Gemini 4, Mistral, DeepSeek peak list, Groq GPT-OSS, Together) documented in `PRICING_SOURCES.md` + `MODEL_TIERS.md`; deterministic cost engine in `src/lib/cost-engine/` with the six-stage no-double-counting sequence and 20 engine/schema tests (22 total, all passing).
 
+- Phase 5 (same accelerated day): results/report flow shipped — `/api/calculate` + `/api/reports` persistence in Neon with public URLs, report page with Recharts lever chart, per-workload breakdowns, top-3 model alternatives, conditional Meterline (>1k/mo) and already-efficient (<50/mo) messaging, dynamic OG/Twitter images, Resend lead capture with duplicate/rate-limit handling and graceful no-key fallback. Live-verified end-to-end (create → public page → OG image → lead → duplicate → no PII leak); test rows cleaned from Neon after.
+
 **Tomorrow:**
-- Phase 5: results page with Recharts breakdown, `/api/calculate` + report persistence with public shareable URLs and OG images, Resend lead capture. Phase 6: CI, remaining docs, deployment.
+- Phase 6: GitHub Actions CI, remaining documentation deliverables (README screenshots/demo, ARCHITECTURE, RETRO, TESTS, GTM, UNIT_ECONOMICS, CUSTOMER_CONVERSATIONS placeholders, LANDING_COPY, METRICS), Vercel deployment checklist, final full-suite re-run.

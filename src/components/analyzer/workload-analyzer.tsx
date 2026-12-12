@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, useSyncExternalStore } from "react";
+import { useRouter } from "next/navigation";
 import {
   ArrowLeft,
   ArrowRight,
@@ -69,6 +70,7 @@ function getServerDraftSnapshot(): WorkloadLineFormState[] | null {
 const INITIAL_LINE_ID = "workload-initial";
 
 export function WorkloadAnalyzer() {
+  const router = useRouter();
   const storedDraft = useSyncExternalStore(
     subscribeToDraft,
     getStoredDraftSnapshot,
@@ -88,6 +90,8 @@ export function WorkloadAnalyzer() {
   const [formError, setFormError] = useState<string | null>(null);
   const [extractionIssues, setExtractionIssues] = useState<string[]>([]);
   const [parsedLines, setParsedLines] = useState<WorkloadLineInput[]>([]);
+  const [calculating, setCalculating] = useState(false);
+  const [calcError, setCalcError] = useState<string | null>(null);
 
   // Persist user edits so a reload doesn't lose work. Stored drafts are
   // only overwritten once the user actually edits (editedLines != null).
@@ -175,6 +179,34 @@ export function WorkloadAnalyzer() {
     setStep("review");
   };
 
+  const handleCalculate = async () => {
+    setCalculating(true);
+    setCalcError(null);
+    try {
+      const response = await fetch("/api/reports", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ workloads: parsedLines }),
+      });
+      const payload = (await response.json().catch(() => null)) as {
+        publicId?: string;
+        error?: { message?: string };
+      } | null;
+      if (!response.ok || !payload?.publicId) {
+        setCalcError(
+          payload?.error?.message ??
+            "Could not generate your report. Please try again.",
+        );
+        return;
+      }
+      router.push(`/reports/${payload.publicId}`);
+    } catch {
+      setCalcError("Network error while generating your report. Please try again.");
+    } finally {
+      setCalculating(false);
+    }
+  };
+
   if (step === "review") {
     const totalRequests = parsedLines.reduce(
       (sum, line) => sum + line.monthlyRequests,
@@ -256,17 +288,31 @@ export function WorkloadAnalyzer() {
           );
         })}
 
+        {calcError ? (
+          <p
+            className="rounded-md border border-destructive/30 bg-destructive/5 px-4 py-3 text-sm text-destructive"
+            role="alert"
+          >
+            {calcError}
+          </p>
+        ) : null}
+
         <Card className="border-primary/30 bg-primary/5">
           <CardContent className="flex flex-col gap-4 pt-6 sm:flex-row sm:items-center sm:justify-between">
             <p className="flex max-w-xl items-start gap-2 text-sm text-muted-foreground">
               <Info className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden />
-              Costs are calculated in the next phase with the verified model
-              catalog and cost engine. Confirmed workloads above will feed
-              that calculation directly — no numbers are estimated yet.
+              Calculating runs the cost engine on these confirmed workloads
+              and saves a shareable report at a public URL — no account or
+              email needed. Every assumption is shown on the report.
             </p>
-            <Button type="button" disabled>
+            <Button
+              type="button"
+              size="lg"
+              onClick={handleCalculate}
+              disabled={calculating}
+            >
               <Calculator aria-hidden />
-              Calculate savings (next phase)
+              {calculating ? "Calculating…" : "Calculate savings"}
             </Button>
           </CardContent>
         </Card>
@@ -374,8 +420,8 @@ export function WorkloadAnalyzer() {
       </div>
 
       <p className="text-xs text-muted-foreground">
-        Model list is provisional while pricing is verified against official
-        provider pages (Phase 4). No costs are calculated from this form yet.
+        Model pricing is verified against official provider pages. Costs are
+        only calculated after you review and confirm your workloads.
       </p>
     </div>
   );
