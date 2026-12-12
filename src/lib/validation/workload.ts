@@ -3,10 +3,17 @@ import { z } from "zod";
 import {
   DEFAULT_PROVIDER_ID,
   PROVIDER_IDS,
+  QUALITY_REQUIREMENT_IDS,
+  TASK_TYPE_IDS,
   getFlagshipModelId,
   getModelById,
   type ProviderId,
+  type QualityRequirementId,
+  type TaskTypeId,
 } from "@/data/models";
+
+export { QUALITY_REQUIREMENT_IDS, TASK_TYPE_IDS };
+export type { QualityRequirementId, TaskTypeId };
 
 /**
  * Workload taxonomy + validation.
@@ -17,16 +24,6 @@ import {
  *   be empty mid-edit), persisted to localStorage across reloads.
  */
 
-export const TASK_TYPE_IDS = [
-  "chat",
-  "classification_extraction",
-  "summarization",
-  "code_generation",
-  "rag_qa",
-  "agentic",
-] as const;
-export type TaskTypeId = (typeof TASK_TYPE_IDS)[number];
-
 export const TASK_TYPES: readonly { id: TaskTypeId; label: string }[] = [
   { id: "chat", label: "Chat" },
   { id: "classification_extraction", label: "Classification / extraction" },
@@ -35,13 +32,6 @@ export const TASK_TYPES: readonly { id: TaskTypeId; label: string }[] = [
   { id: "rag_qa", label: "RAG / Q&A" },
   { id: "agentic", label: "Agentic / multi-step" },
 ];
-
-export const QUALITY_REQUIREMENT_IDS = [
-  "must_stay_frontier",
-  "good_enough",
-  "cheapest_that_works",
-] as const;
-export type QualityRequirementId = (typeof QUALITY_REQUIREMENT_IDS)[number];
 
 export const QUALITY_REQUIREMENTS: readonly {
   id: QualityRequirementId;
