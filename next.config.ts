@@ -1,9 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  // Cache Components / PPR intentionally off: report and analysis routes
+  // are dynamic (DB + Groq), and static landing pages don't need PPR.
   turbopack: {
     rules: {
       "*.css": {

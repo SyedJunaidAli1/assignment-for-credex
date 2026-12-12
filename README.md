@@ -1,36 +1,37 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# TokenWise — LLM Cost Optimizer
 
-## Getting Started
+TokenWise helps engineering teams understand and reduce spending on LLM APIs: describe your workloads, see your current monthly cost, and get defensible cheaper-model and optimization recommendations with monthly and annual savings.
 
-First, run the development server:
+> Status: Phase 1 (foundation, design system, landing page) is implemented. The workload analyzer, Groq intake, cost engine, database, and reports are planned for subsequent phases — see `BUILD_LOG.md` as it is updated.
+
+## Stack
+
+- Next.js 16 (App Router) + React 19 + TypeScript (strict)
+- Tailwind CSS v4 + shadcn/ui-style components + Lucide icons
+- Planned: Neon PostgreSQL + Drizzle ORM, Groq (`groq-sdk`) for structured extraction, Resend, Recharts, Vitest
+
+## Local development
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local   # fill in values (never commit .env.local)
+npm run dev                  # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Scripts: `npm run dev`, `npm run build`, `npm run start`, `npm run lint`, `npm run typecheck`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Environment variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+See `.env.example`. Phase 1 requires none. Later phases add `DATABASE_URL` (Neon), `GROQ_API_KEY` / `GROQ_MODEL`, and Resend keys — all server-side only.
 
-## Learn More
+## Engineering trade-offs (initial)
 
-To learn more about Next.js, take a look at the following resources:
+1. **Next.js 16 defaults kept, PPR off** — Cache Components/PPR were disabled because report/analysis routes will be dynamic (DB + Groq) and static landing pages don't benefit enough to justify the prerender constraints.
+2. **Server Components by default** — only interactive islands (e.g. the FAQ accordion) are client components.
+3. **Content data separated from JSX** — landing copy and the illustrative example live in `src/data/landing.ts` for review without touching components.
+4. **Illustrative example labeled everywhere** — landing figures are a worked example, not customer data or a savings promise.
+5. **No credentials in Phase 1** — secrets live only in gitignored `.env.local`; `.env.example` documents names with placeholders.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Documentation
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Full deliverables (`ARCHITECTURE.md`, `PRICING_SOURCES.md`, `MODEL_TIERS.md`, `PROMPTS.md`, `TESTS.md`, `GTM.md`, etc.) are produced in later phases alongside the implementation they describe.
